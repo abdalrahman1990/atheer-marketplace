@@ -1,0 +1,22 @@
+{
+  "name": "atheer-backend-nestjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atheer (أثير) modular monolith REST API (NestJS + PostgreSQL 16 + Redis/BullMQ + S3 + FCM/APNs)",
+  "scripts": {
+    "build": "nest build",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/bullmq": "^11.0.0",
+    "bullmq": "^5.30.0",
+    "ioredis": "^5.4.0",
+    "pg": "^8.13.0",
+    "zod": "^3.24.0"
+  }
+}

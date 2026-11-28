@@ -1,0 +1,6 @@
+{
+  "name": "ميعاد — Miqad",
+  "description": "منصة حجز مواعيد الإعلانات بين الشركات والمؤثرين والمشاهير مع ضمان مالي وقيد مزدوج.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

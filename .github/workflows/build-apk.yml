@@ -1,0 +1,59 @@
+name: Build Atheer Android APK & AAB
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'mobile-flutter/**'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile-flutter
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+
+      - name: Bootstrap Android platform files
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create . --platforms=android --org com.atheer.marketplace --project-name atheer_mobile
+          fi
+
+      - name: Install dependencies & build release APK + AAB
+        run: |
+          flutter pub get
+          flutter build apk --release
+          flutter build appbundle --release
+
+      - name: Upload app-release.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atheer-android-apk
+          path: mobile-flutter/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload app-release.aab artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atheer-android-aab
+          path: mobile-flutter/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
