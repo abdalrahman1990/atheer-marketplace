@@ -1,18 +1,12 @@
-enum MiqadAppRole {
-  influencer,
-  talentManager,
-  companyOwner,
-  companyCampaign,
-  companyFinance,
-}
+import '../core/models/atheer_models.dart';
 
 class RoleScreenPermissions {
-  static bool canModifyPayoutAccount(MiqadAppRole role) =>
-      role == MiqadAppRole.influencer;
+  static bool canAccessCompany(AtheerRole role) =>
+      role == AtheerRole.companyOwner;
 
-  static bool canExecutePayment(MiqadAppRole role) =>
-      role == MiqadAppRole.companyOwner || role == MiqadAppRole.companyFinance;
+  static bool canAccessCreator(AtheerRole role) =>
+      role == AtheerRole.influencer;
 
-  static bool canBookOrApproveDraft(MiqadAppRole role) =>
-      role == MiqadAppRole.companyOwner || role == MiqadAppRole.companyCampaign;
+  static bool canAccessAdmin(AtheerRole role) =>
+      role == AtheerRole.adminSuper;
 }

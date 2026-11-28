@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_pass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-atheer_db}
+      MYSQL_USER: ${MYSQL_USER:-atheer_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-atheer_dev_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/mysql_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-atheer_db}
+      MYSQL_USER: ${MYSQL_USER:-atheer_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-atheer_dev_pass}
+      ATHEER_AUTH_SECRET: ${ATHEER_AUTH_SECRET:-dev-secret-change-in-prod}
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql_data:
